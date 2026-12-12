@@ -21,7 +21,7 @@ const registerUserController = async (req, res, next) => {
 
 const loginController = async (req, res, next) => {
     try{
-        result = await authServices.loginUser(req.body);
+        const result = await authServices.loginUser(req.body);
         sendTokenCookie(res, result.token);
         return res.status(200).json({
             message: "Login successful",
@@ -46,7 +46,7 @@ const logoutController = async(req, res, next) => {
     }
     catch(error)
     {
-        next(error)
+        return next(error)
     }
 
 }

@@ -1,6 +1,6 @@
 
 const errorHandler = (err, req, res, next) => {
-    let statusCode = res.statusCode ? res.statusCode : 500;
+    let statusCode = err.statusCode || 500;
     let message = err.message? err.message : "Internal Server Error";
 
     if(err.code === 11000) {
